@@ -23,8 +23,6 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         ChangeHealth(0);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
     }
 
     public void ChangeHealth(int hp)
@@ -137,7 +135,7 @@ public class PlayerController : MonoBehaviour
     }
     void OnCollisionStay(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Enemy") && !cantTakeDamage)
+        if (collision.gameObject.CompareTag("Enemy") && !cantTakeDamage && health > 0)
         {
             cantTakeDamage = true;
             StartCoroutine(ResetDamageCooldown());
